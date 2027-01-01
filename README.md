@@ -1,4 +1,4 @@
-# Barcode Logger
+# Barcode  Logger V1
 
 Scan a barcode with your phone, name the item, and log it with the time and GPS position to a Google Sheet.
 
