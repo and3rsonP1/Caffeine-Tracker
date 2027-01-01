@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caffeine Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1>Caffeine Tracker</h1>
+    <button id="settingsButton" type="button" class="secondary">Settings</button>
+  </header>
+
+  <main>
+    <p id="status" role="status"></p>
+
+    <div class="tabs" role="tablist">
+      <button id="scanTabButton" type="button" role="tab" aria-selected="true" aria-controls="scanTab">Scan</button>
+      <button id="countsTabButton" type="button" role="tab" aria-selected="false"
+        aria-controls="countsTab">Counts</button>
+    </div>
+
+    <section id="scanTab" role="tabpanel" aria-labelledby="scanTabButton">
+      <p id="gpsStatus">Location: waiting…</p>
+
+      <div id="reader"></div>
+      <button id="cameraButton" type="button">Start scanning</button>
+
+      <form id="manualForm" class="row">
+        <input id="manualCode" placeholder="Or type a barcode" autocomplete="off" aria-label="Barcode">
+        <button type="submit" class="secondary">Add</button>
+      </form>
+
+      <select id="noBarcodeItem" aria-label="Pick an item">
+        <option value="">Or pick an item…</option>
+        <option>Long Black</option>
+        <option>Flat white</option>
+        <option>Coke Zero</option>
+      </select>
+
+      <div class="row spread">
+        <h2>Recent scans</h2>
+        <button id="syncButton" type="button" class="secondary">Sync now</button>
+      </div>
+      <ul id="history"></ul>
+    </section>
+
+    <section id="countsTab" role="tabpanel" aria-labelledby="countsTabButton" hidden>
+      <h2 id="countsTotal"></h2>
+      <ul id="counts"></ul>
+    </section>
+  </main>
+
+  <dialog id="scanDialog">
+    <form id="scanForm">
+      <h2>Log this scan</h2>
+      <dl>
+        <dt>Barcode</dt>
+        <dd id="scanCode"></dd>
+        <dt>Time</dt>
+        <dd id="scanTime"></dd>
+        <dt>Location</dt>
+        <dd id="scanPlace"></dd>
+      </dl>
+      <label>What is it?
+        <input id="itemName" required maxlength="200" autocomplete="off">
+      </label>
+      <div class="row spread">
+        <button id="cancelScan" type="button" class="secondary">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form id="settingsForm">
+      <h2>Google Sheet connection</h2>
+      <label>Web app URL
+        <input id="scriptUrl" type="url" required placeholder="https://script.google.com/macros/s/…/exec">
+      </label>
+      <label>Passphrase
+        <input id="scriptKey" type="password" required>
+      </label>
+      <p id="settingsMessage" role="status"></p>
+      <div class="row spread">
+        <button id="closeSettings" type="button" class="secondary">Close</button>
+        <button type="submit">Save and test</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/html5-qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

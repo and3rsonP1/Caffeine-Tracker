@@ -1,0 +1,182 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.4 system-ui, sans-serif;
+    background: #f4f5f7;
+    color: #172b4d;
+}
+
+header,
+main {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.5rem;
+}
+
+button {
+    border: 0;
+    background: #0b5cad;
+    color: #fff;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #dfe3ea;
+    color: #172b4d;
+}
+
+input,
+select {
+    width: 100%;
+    border: 1px solid #9aa5b8;
+}
+
+#noBarcodeItem {
+    background: #fff;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin: 0.75rem 0;
+}
+
+#cameraButton {
+    width: 100%;
+    margin: 1rem 0;
+}
+
+#manualForm {
+    margin-bottom: 1rem;
+}
+
+#reader {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+#status:empty {
+    display: none;
+}
+
+#status {
+    background: #fff3cd;
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+}
+
+#gpsStatus {
+    font-size: 0.9rem;
+    color: #505f79;
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.spread {
+    justify-content: space-between;
+}
+
+#history,
+#counts {
+    list-style: none;
+    padding: 0;
+}
+
+#history li,
+#counts li {
+    background: #fff;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+#history small,
+#counts small {
+    display: block;
+    color: #505f79;
+}
+
+#counts li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+#counts b {
+    font-size: 1.4rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.tabs button {
+    flex: 1;
+    background: #dfe3ea;
+    color: #172b4d;
+}
+
+.tabs button[aria-selected="true"] {
+    background: #0b5cad;
+    color: #fff;
+}
+
+dialog {
+    width: min(28rem, 92vw);
+    border: 0;
+    border-radius: 0.75rem;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+}
+
+dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+}
+
+dt {
+    color: #505f79;
+}
+
+dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
